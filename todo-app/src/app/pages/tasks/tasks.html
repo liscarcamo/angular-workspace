@@ -1,0 +1,66 @@
+<div class="card">
+  <header class="header">
+    <h1>Mis Tareas</h1>
+    <p class="subtitle">Todo lo que agregaste desde la página de inicio</p>
+  </header>
+
+  <div class="summary">
+    <div class="badge pending">
+      <span class="dot"></span>
+      Pendientes <strong>{{ taskService.pendingCount() }}</strong>
+    </div>
+    <div class="badge completed">
+      <span class="dot"></span>
+      Completadas <strong>{{ taskService.completedCount() }}</strong>
+    </div>
+  </div>
+
+  @if (taskService.tasks().length > 0) {
+    <div class="progress-track" role="progressbar" [attr.aria-valuenow]="progressPercent()">
+      <div class="progress-fill" [style.width.%]="progressPercent()"></div>
+    </div>
+  }
+
+  @if (taskService.tasks().length === 0) {
+    <div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="4" width="14" height="17" rx="2" />
+        <path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" />
+        <path d="M9 11h6M9 15h4" />
+      </svg>
+      <p>No hay tareas todavía</p>
+      <span>Agrega la primera desde la página de inicio</span>
+      <a class="view-link" routerLink="/inicio">Ir a agregar tareas</a>
+    </div>
+  } @else {
+    <ul class="task-list">
+      @for (task of taskService.tasks(); track task.id) {
+        <li class="task-item" [class.completed]="task.completed">
+          <label class="check-label">
+            <input
+              type="checkbox"
+              [checked]="task.completed"
+              (change)="taskService.toggleTask(task.id)"
+            />
+            <span class="checkmark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12l5 5L20 6" />
+              </svg>
+            </span>
+            <span class="title">{{ task.title }}</span>
+          </label>
+          <button
+            type="button"
+            class="delete-btn"
+            (click)="taskService.deleteTask(task.id)"
+            aria-label="Eliminar tarea"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0 1 13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l1-13" />
+            </svg>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,55 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
+import { Tasks } from './tasks';
+import { TaskService } from '../../services/task';
+
+describe('Tasks', () => {
+  let component: Tasks;
+  let fixture: ComponentFixture<Tasks>;
+  let taskService: TaskService;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Tasks],
+      providers: [provideRouter([])],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Tasks);
+    component = fixture.componentInstance;
+    taskService = TestBed.inject(TaskService);
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should show the empty state when there are no tasks', async () => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.empty')).toBeTruthy();
+    expect(compiled.querySelector('.task-list')).toBeFalsy();
+  });
+
+  it('should list tasks added through the service and reflect counts', async () => {
+    taskService.addTask('Comprar leche');
+    taskService.addTask('Pagar el alquiler');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    let compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelectorAll('.task-item')).toHaveLength(2);
+    expect(compiled.querySelector('.badge.pending')?.textContent).toContain('2');
+
+    const firstId = taskService.tasks()[0].id;
+    taskService.toggleTask(firstId);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.badge.completed')?.textContent).toContain('1');
+    expect(compiled.querySelector('.task-item.completed')).toBeTruthy();
+  });
+});
