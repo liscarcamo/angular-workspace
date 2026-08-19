@@ -1,0 +1,35 @@
+<div class="card">
+  <header class="header">
+    <h1>Lista de Tareas</h1>
+    <p class="subtitle">Agrega tus pendientes del día</p>
+  </header>
+
+  <form class="add-form" (ngSubmit)="addTask()">
+    <input
+      type="text"
+      name="newTaskTitle"
+      placeholder="¿Qué necesitas hacer?"
+      [ngModel]="newTaskTitle()"
+      (ngModelChange)="newTaskTitle.set($event)"
+      autocomplete="off"
+    />
+    <button type="submit" [disabled]="!newTaskTitle().trim()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      Agregar
+    </button>
+  </form>
+
+  @if (lastAdded()) {
+    <p class="hint">"{{ lastAdded() }}" se agregó a tu lista.</p>
+  }
+
+  <a class="view-link" routerLink="/tareas">
+    <span>Ver mis tareas</span>
+    <span class="count-pill">{{ taskService.tasks().length }}</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  </a>
+</div>
