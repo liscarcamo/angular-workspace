@@ -27,4 +27,12 @@ export class TaskService {
   deleteTask(id: number): void {
     this._tasks.update((tasks) => tasks.filter((t) => t.id !== id));
   }
+
+  resetCompleted(): void {
+    this._tasks.update((tasks) => tasks.map((t) => (t.completed ? { ...t, completed: false } : t)));
+  }
+
+  deletePending(): void {
+    this._tasks.update((tasks) => tasks.filter((t) => t.completed));
+  }
 }

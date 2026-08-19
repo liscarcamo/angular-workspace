@@ -52,4 +52,52 @@ describe('Tasks', () => {
     expect(compiled.querySelector('.badge.completed')?.textContent).toContain('1');
     expect(compiled.querySelector('.task-item.completed')).toBeTruthy();
   });
+
+  it('should show the reset button only when there are completed tasks, and reset them on click', async () => {
+    taskService.addTask('Comprar leche');
+    taskService.addTask('Pagar el alquiler');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    let compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.reset-btn')).toBeFalsy();
+
+    taskService.toggleTask(taskService.tasks()[0].id);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    compiled = fixture.nativeElement as HTMLElement;
+    const resetBtn = compiled.querySelector('.reset-btn') as HTMLButtonElement;
+    expect(resetBtn).toBeTruthy();
+
+    resetBtn.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(taskService.completedCount()).toBe(0);
+    expect(taskService.pendingCount()).toBe(2);
+    compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.reset-btn')).toBeFalsy();
+  });
+
+  it('should show the delete-all button only when there are pending tasks, and delete them on click', async () => {
+    taskService.addTask('Comprar leche');
+    taskService.addTask('Pagar el alquiler');
+    taskService.toggleTask(taskService.tasks()[0].id);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    let compiled = fixture.nativeElement as HTMLElement;
+    const deleteAllBtn = compiled.querySelector('.delete-all-btn') as HTMLButtonElement;
+    expect(deleteAllBtn).toBeTruthy();
+
+    deleteAllBtn.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(taskService.tasks()).toHaveLength(1);
+    expect(taskService.tasks()[0].title).toBe('Comprar leche');
+    compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.delete-all-btn')).toBeFalsy();
+  });
 });

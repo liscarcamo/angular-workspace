@@ -41,4 +41,31 @@ describe('TaskService', () => {
     service.deleteTask(id);
     expect(service.tasks()).toHaveLength(0);
   });
+
+  it('should reset completed tasks back to pending', () => {
+    service.addTask('Comprar leche');
+    service.addTask('Pagar el alquiler');
+    service.toggleTask(service.tasks()[0].id);
+    service.toggleTask(service.tasks()[1].id);
+    expect(service.completedCount()).toBe(2);
+
+    service.resetCompleted();
+
+    expect(service.completedCount()).toBe(0);
+    expect(service.pendingCount()).toBe(2);
+    expect(service.tasks().every((t) => !t.completed)).toBe(true);
+  });
+
+  it('should delete only the pending tasks', () => {
+    service.addTask('Comprar leche');
+    service.addTask('Pagar el alquiler');
+    service.addTask('Lavar el auto');
+    service.toggleTask(service.tasks()[1].id);
+
+    service.deletePending();
+
+    expect(service.tasks()).toHaveLength(1);
+    expect(service.tasks()[0].title).toBe('Pagar el alquiler');
+    expect(service.pendingCount()).toBe(0);
+  });
 });
