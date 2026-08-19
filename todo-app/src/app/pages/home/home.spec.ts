@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 
 import { Home } from './home';
 import { TaskService } from '../../services/task';
+import { AuthService } from '../../services/auth';
 
 describe('Home', () => {
   let component: Home;
@@ -10,10 +11,16 @@ describe('Home', () => {
   let taskService: TaskService;
 
   beforeEach(async () => {
+    localStorage.clear();
+    sessionStorage.clear();
+
     await TestBed.configureTestingModule({
       imports: [Home],
       providers: [provideRouter([])],
     }).compileComponents();
+
+    const authService = TestBed.inject(AuthService);
+    await authService.register('ana@example.com', 'secreta123');
 
     fixture = TestBed.createComponent(Home);
     component = fixture.componentInstance;

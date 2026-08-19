@@ -1,8 +1,9 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { Tasks } from './tasks';
 import { TaskService } from '../../services/task';
+import { AuthService } from '../../services/auth';
 
 describe('Tasks', () => {
   let component: Tasks;
@@ -10,10 +11,16 @@ describe('Tasks', () => {
   let taskService: TaskService;
 
   beforeEach(async () => {
+    localStorage.clear();
+    sessionStorage.clear();
+
     await TestBed.configureTestingModule({
       imports: [Tasks],
       providers: [provideRouter([])],
     }).compileComponents();
+
+    const authService = TestBed.inject(AuthService);
+    await authService.register('ana@example.com', 'secreta123');
 
     fixture = TestBed.createComponent(Tasks);
     component = fixture.componentInstance;

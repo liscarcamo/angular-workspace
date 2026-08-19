@@ -1,12 +1,18 @@
 import { TestBed } from '@angular/core/testing';
 
 import { TaskService } from './task';
+import { AuthService } from './auth';
 
 describe('TaskService', () => {
   let service: TaskService;
+  let authService: AuthService;
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    localStorage.clear();
+    sessionStorage.clear();
     TestBed.configureTestingModule({});
+    authService = TestBed.inject(AuthService);
+    await authService.register('ana@example.com', 'secreta123');
     service = TestBed.inject(TaskService);
   });
 
@@ -80,5 +86,30 @@ describe('TaskService', () => {
     expect(service.tasks()).toHaveLength(2);
     expect(service.tasks().map((t) => t.title)).toEqual(['Comprar leche', 'Lavar el auto']);
     expect(service.completedCount()).toBe(0);
+  });
+
+  it('should do nothing when there is no logged-in user', () => {
+    authService.logout();
+    service.addTask('Sin sesión');
+    expect(service.tasks()).toHaveLength(0);
+  });
+
+  it('should keep each user\'s task list completely separate', async () => {
+    service.addTask('Tarea de ana');
+    expect(service.tasks()).toHaveLength(1);
+
+    authService.logout();
+    await authService.register('luis@example.com', 'otraClave1');
+
+    expect(service.tasks()).toHaveLength(0);
+    service.addTask('Tarea de luis');
+    expect(service.tasks()).toHaveLength(1);
+    expect(service.tasks()[0].title).toBe('Tarea de luis');
+
+    authService.logout();
+    await authService.login('ana@example.com', 'secreta123');
+
+    expect(service.tasks()).toHaveLength(1);
+    expect(service.tasks()[0].title).toBe('Tarea de ana');
   });
 });

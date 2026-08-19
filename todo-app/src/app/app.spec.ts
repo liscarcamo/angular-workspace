@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+﻿import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
@@ -30,7 +30,7 @@ describe('App', () => {
 
   it('should show the navigation and links once logged in', async () => {
     const authService = TestBed.inject(AuthService);
-    await authService.register('ana', 'secreta123');
+    await authService.register('ana@example.com', 'secreta123');
 
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
