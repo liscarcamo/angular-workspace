@@ -35,4 +35,8 @@ export class TaskService {
   deletePending(): void {
     this._tasks.update((tasks) => tasks.filter((t) => t.completed));
   }
+
+  deleteCompleted(): void {
+    this._tasks.update((tasks) => tasks.filter((t) => !t.completed));
+  }
 }

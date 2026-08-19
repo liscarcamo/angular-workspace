@@ -68,4 +68,17 @@ describe('TaskService', () => {
     expect(service.tasks()[0].title).toBe('Pagar el alquiler');
     expect(service.pendingCount()).toBe(0);
   });
+
+  it('should delete only the completed tasks', () => {
+    service.addTask('Comprar leche');
+    service.addTask('Pagar el alquiler');
+    service.addTask('Lavar el auto');
+    service.toggleTask(service.tasks()[1].id);
+
+    service.deleteCompleted();
+
+    expect(service.tasks()).toHaveLength(2);
+    expect(service.tasks().map((t) => t.title)).toEqual(['Comprar leche', 'Lavar el auto']);
+    expect(service.completedCount()).toBe(0);
+  });
 });

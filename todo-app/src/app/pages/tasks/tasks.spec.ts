@@ -80,7 +80,7 @@ describe('Tasks', () => {
     expect(compiled.querySelector('.reset-btn')).toBeFalsy();
   });
 
-  it('should show the delete-all button only when there are pending tasks, and delete them on click', async () => {
+  it('should show the delete-pending button only when there are pending tasks, and delete them on click', async () => {
     taskService.addTask('Comprar leche');
     taskService.addTask('Pagar el alquiler');
     taskService.toggleTask(taskService.tasks()[0].id);
@@ -88,16 +88,37 @@ describe('Tasks', () => {
     await fixture.whenStable();
 
     let compiled = fixture.nativeElement as HTMLElement;
-    const deleteAllBtn = compiled.querySelector('.delete-all-btn') as HTMLButtonElement;
-    expect(deleteAllBtn).toBeTruthy();
+    const deletePendingBtn = compiled.querySelector('.delete-pending-btn') as HTMLButtonElement;
+    expect(deletePendingBtn).toBeTruthy();
 
-    deleteAllBtn.click();
+    deletePendingBtn.click();
     fixture.detectChanges();
     await fixture.whenStable();
 
     expect(taskService.tasks()).toHaveLength(1);
     expect(taskService.tasks()[0].title).toBe('Comprar leche');
     compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.delete-all-btn')).toBeFalsy();
+    expect(compiled.querySelector('.delete-pending-btn')).toBeFalsy();
+  });
+
+  it('should show the delete-completed button only when there are completed tasks, and delete them on click', async () => {
+    taskService.addTask('Comprar leche');
+    taskService.addTask('Pagar el alquiler');
+    taskService.toggleTask(taskService.tasks()[0].id);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    let compiled = fixture.nativeElement as HTMLElement;
+    const deleteCompletedBtn = compiled.querySelector('.delete-completed-btn') as HTMLButtonElement;
+    expect(deleteCompletedBtn).toBeTruthy();
+
+    deleteCompletedBtn.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(taskService.tasks()).toHaveLength(1);
+    expect(taskService.tasks()[0].title).toBe('Pagar el alquiler');
+    compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.delete-completed-btn')).toBeFalsy();
   });
 });

@@ -32,11 +32,20 @@
   }
 
   @if (taskService.pendingCount() > 0) {
-    <button type="button" class="delete-all-btn" (click)="taskService.deletePending()">
+    <button type="button" class="delete-all-btn delete-pending-btn" (click)="taskService.deletePending()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0 1 13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l1-13" />
       </svg>
-      Eliminar todas las tareas
+      Eliminar tareas pendientes
+    </button>
+  }
+
+  @if (taskService.completedCount() > 0) {
+    <button type="button" class="delete-all-btn delete-completed-btn" (click)="taskService.deleteCompleted()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0 1 13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l1-13" />
+      </svg>
+      Eliminar tareas completadas
     </button>
   }
 
