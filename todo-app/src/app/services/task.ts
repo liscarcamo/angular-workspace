@@ -60,6 +60,19 @@ export class TaskService {
     this.updateCurrentUserTasks((tasks) => tasks.filter((t) => !t.completed));
   }
 
+  /** Permanently deletes all tasks belonging to the currently logged-in user. */
+  deleteAllForCurrentUser(): void {
+    const username = this.authService.currentUser();
+    if (!username) {
+      return;
+    }
+    this._tasksByUser.update((byUser) => {
+      const { [username]: _removed, ...rest } = byUser;
+      saveAllTasks(rest);
+      return rest;
+    });
+  }
+
   private updateCurrentUserTasks(updater: (tasks: Task[]) => Task[]): void {
     const username = this.authService.currentUser();
     if (!username) {

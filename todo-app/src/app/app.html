@@ -11,6 +11,44 @@
   </div>
 
   @if (authService.isLoggedIn()) {
+    <div class="account-menu">
+      <button type="button" class="account-trigger" (click)="toggleMenu()">
+        <span class="account-avatar">{{ authService.currentUser()?.charAt(0)?.toUpperCase() }}</span>
+        <span class="account-email">{{ authService.currentUser() }}</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+
+      @if (menuOpen()) {
+        <div class="account-backdrop" (click)="closeMenu()"></div>
+        <div class="account-dropdown">
+          <div class="account-row">
+            <span class="account-label">Correo</span>
+            <span class="account-value">{{ authService.currentUser() }}</span>
+          </div>
+
+          <div class="account-row">
+            <span class="account-label">Clave</span>
+            @if (authService.sessionPassword()) {
+              <span class="account-value with-toggle">
+                {{ showPassword() ? authService.sessionPassword() : maskedPassword() }}
+                <button type="button" class="account-toggle-pwd" (click)="showPassword.set(!showPassword())">
+                  {{ showPassword() ? 'Ocultar' : 'Ver' }}
+                </button>
+              </span>
+            } @else {
+              <span class="account-value muted">No disponible en esta sesión</span>
+            }
+          </div>
+
+          <button type="button" class="account-delete-btn" (click)="deleteAccount()">
+            Eliminar mi usuario definitivamente
+          </button>
+        </div>
+      }
+    </div>
+
     <button type="button" class="logout-fab" (click)="logout()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
