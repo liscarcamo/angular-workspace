@@ -59,28 +59,36 @@ body {
   color: white;
 }
 
-.logout-btn {
-  flex-shrink: 0;
+.logout-fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem;
   border: none;
-  border-radius: 10px;
-  background: transparent;
-  color: #94a3b8;
+  border-radius: 999px;
+  background: #1e1b2e;
+  color: white;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  box-shadow: 0 10px 20px -6px rgba(15, 10, 40, 0.45);
+  transition: transform 0.12s ease, background 0.15s ease;
+  z-index: 20;
 }
 
-.logout-btn svg {
-  width: 17px;
-  height: 17px;
+.logout-fab svg {
+  width: 16px;
+  height: 16px;
 }
 
-.logout-btn:hover {
-  background: #fee2e2;
-  color: #dc2626;
+.logout-fab:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
 }
 
 /* ---- Card ---- */

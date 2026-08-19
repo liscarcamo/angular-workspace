@@ -39,6 +39,6 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const links = Array.from(compiled.querySelectorAll('.nav a')).map((a) => a.textContent?.trim());
     expect(links).toEqual(['Agregar tarea', 'Ver tareas']);
-    expect(compiled.querySelector('.logout-btn')).toBeTruthy();
+    expect(compiled.querySelector('.logout-fab')?.textContent).toContain('Cerrar sesión');
   });
 });
